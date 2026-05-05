@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* 1. VARIÁVEIS E BASE */
+:root {
+  --pixel-bg: #2c3e50;
+  --pixel-border: #000;
+  --pixel-border-light: #ffffff;
+  --pixel-accent: #e74c3c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1a1a1a;
+  background-image: radial-gradient(#333 10%, transparent 10%);
+  background-size: 20px 20px;
+  color: white;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Permite scroll se o conteúdo for longo */
+  padding: 40px 20px;
+  font-family: 'Press Start 2P', cursive;
+}
+
+/* 2. JANELA PRINCIPAL */
+.window {
+  background: var(--pixel-bg);
+  border: 4px solid var(--pixel-border);
+  box-shadow: 
+    inset -4px -4px 0px 0px #1a252f,
+    4px 4px 0px 0px #000;
+  width: 90%;            /* Responsivo por padrão */
+  max-width: 600px;      /* Limite para telas grandes */
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+}
+
+/* 3. HEADER E PERFIL */
+.header-pixel {
+  border-bottom: 4px dashed #bdc3c7;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.perfil-img {
+  width: 120px;
+  height: 120px;
+  border: 4px solid #fff;
+  image-rendering: pixelated;
+  background: #555;
+  margin-bottom: 10px;
+  object-fit: cover;
+}
+
+h1 { font-size: 18px; color: #f1c40f; text-shadow: 2px 2px #000; margin: 10px 0; }
+h2 { font-size: 14px; color: #2ecc71; margin-top: 30px; text-transform: uppercase; }
+
+/* 4. CONTEÚDO (BIO E SKILLS) */
+.speech-bubble {
+  background: white;
+  color: black;
+  padding: 15px;
+  position: relative;
+  border: 4px solid black;
+  margin: 20px 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.skill-item {
+  background: #34495e;
+  border: 2px solid #000;
+  padding: 8px;
+  text-align: center;
+  font-size: 10px;
+  transition: transform 0.1s;
+}
+
+.skill-item:hover {
+  transform: scale(1.05);
+  background: var(--pixel-accent);
+}
+
+/* 5. RODAPÉ E LINKS */
+.footer-links {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pixel-link {
+  text-decoration: none;
+  color: #fff;
+  background: #8e44ad;
+  padding: 10px;
+  border: 4px solid #000;
+  box-shadow: inset -2px -2px 0px 0px #4b265e;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.pixel-link:active {
+  box-shadow: inset 2px 2px 0px 0px #000;
+  transform: translateY(2px);
+}
+
+/* 6. MEDIA QUERIES (Ajustes para Mobile) */
+@media (max-width: 480px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .window {
+    width: 95%;
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 14px;
+  }
+
+  .perfil-img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .speech-bubble {
+    font-size: 10px;
+    padding: 10px;
+  }
+
+  .skills-container {
+    grid-template-columns: repeat(2, 1fr); /* 2 colunas fixas no celular */
+  }
+
+  .pixel-link {
+    font-size: 9px;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .footer-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
